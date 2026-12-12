@@ -1,0 +1,52 @@
+name: Sync Articles to WordPress
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'wordpress-public/articles/**/*.md'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Publish changed articles to WordPress
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          CHANGED_FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'wordpress-public/articles/*.md')
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "No new or modified articles to sync."
+            exit 0
+          fi
+
+          for file in $CHANGED_FILES; do
+            echo "Syncing $file..."
+            TITLE=$(grep -m 1 '^# ' "$file" | sed 's/^# //')
+            if [ -z "$TITLE" ]; then
+              TITLE=$(basename "$file" .md)
+            fi
+            CONTENT=$(cat "$file")
+
+            AUTH=$(echo -n "$WP_USER:$WP_APP_PASSWORD" | base64 -w 0)
+            PAYLOAD=$(node -e "console.log(JSON.stringify({ title: process.argv[1], content: process.argv[2], status: 'publish' }))" "$TITLE" "$CONTENT")
+
+            curl -sS -X POST "$WP_URL/wp-json/wp/v2/posts" \
+              -H "Authorization: Basic $AUTH" \
+              -H "Content-Type: application/json" \
+              -d "$PAYLOAD" \
+              -o response.json -w "HTTP Status: %{http_code}\n"
+          done

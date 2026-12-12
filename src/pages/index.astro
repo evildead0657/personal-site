@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const projects = (await getCollection('projects')).slice(0, 3);
+---
+
+<Layout title="Home | My Space">
+  <section style="margin-bottom: 3rem;">
+    <h1 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Welcome to My Space</h1>
+    <p style="color: var(--muted); font-size: 1.05rem;">
+      Yahan mere saare articles, projects, aur contact details milenge.
+    </p>
+  </section>
+
+  <section style="margin-bottom: 3rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h2>Latest Articles</h2>
+      <a href="/articles">View all →</a>
+    </div>
+    {articles.map((post) => (
+      <article class="card">
+        <h3 style="margin-bottom: 0.4rem;">
+          <a href={`/articles/${post.id}`}>{post.data.title}</a>
+        </h3>
+        <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem;">
+          {post.data.description}
+        </p>
+        <small style="color: var(--muted);">
+          {post.data.pubDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
+        </small>
+      </article>
+    ))}
+  </section>
+
+  <section style="margin-bottom: 3rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h2>Projects</h2>
+      <a href="/projects">View all →</a>
+    </div>
+    {projects.map((proj) => (
+      <div class="card">
+        <h3 style="margin-bottom: 0.4rem;">{proj.data.title}</h3>
+        <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem;">
+          {proj.data.description}
+        </p>
+        <div>
+          {proj.data.tech.map((t) => <span class="badge">{t}</span>)}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="card" style="text-align: center;">
+    <h2 style="margin-bottom: 0.5rem;">Get in Touch</h2>
+    <p style="color: var(--muted); margin-bottom: 1rem;">
+      Kisi project ya collaboration ke liye contact karna ho toh:
+    </p>
+    <a href="/contact" style="font-weight: 600;">Contact Details →</a>
+  </section>
+</Layout>

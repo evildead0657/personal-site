@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const projects = await getCollection('projects');
+---
+
+<Layout title="Projects | My Space">
+  <h1 style="margin-bottom: 1.5rem;">Projects</h1>
+  {projects.map((proj) => (
+    <div class="card">
+      <h2 style="margin-bottom: 0.4rem;">{proj.data.title}</h2>
+      <p style="color: var(--muted); margin-bottom: 0.75rem;">{proj.data.description}</p>
+      <div style="margin-bottom: 0.75rem;">
+        {proj.data.tech.map((t) => <span class="badge">{t}</span>)}
+      </div>
+      {proj.data.link && (
+        <a href={proj.data.link} target="_blank" rel="noopener noreferrer">
+          View Project →
+        </a>
+      )}
+    </div>
+  ))}
+</Layout>

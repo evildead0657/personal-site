@@ -9,6 +9,21 @@
       "permanent": false
     },
     {
+      "source": "/go/yt",
+      "destination": "https://youtube.com/@theblacktearboy",
+      "permanent": false
+    },
+    {
+      "source": "/go/li",
+      "destination": "https://www.linkedin.com/in/krishna-kumar-925b481a4",
+      "permanent": false
+    },
+    {
+      "source": "/go/x",
+      "destination": "https://x.com/theblacktearboy",
+      "permanent": false
+    },
+    {
       "source": "/go/gh",
       "destination": "https://github.com/evildead0657",
       "permanent": false

@@ -9,12 +9,23 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
 const projects = (await getCollection('projects')).slice(0, 3);
 ---
 
-<Layout title="Home | My Space">
-  <section style="margin-bottom: 3rem;">
-    <h1 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Welcome to My Space</h1>
+<Layout title="Home | Krishna">
+  <section style="margin-bottom: 2.5rem;">
+    <h1 data-text-hover data-liquid style="font-size: 2.2rem; margin-bottom: 0.75rem;">Welcome to My Space</h1>
     <p style="color: var(--muted); font-size: 1.05rem;">
       Yahan mere saare articles, projects, aur contact details milenge.
     </p>
+  </section>
+
+  <section class="xray-box">
+    <div>
+      <h2 style="margin-bottom: 0.4rem;">Interactive X-Ray Card</h2>
+      <p style="color: var(--muted);">Hover ya touch karke dekhein — andar ka hidden layer reveal hoga.</p>
+    </div>
+    <div class="xray-layer" aria-hidden="true">
+      <h2 style="margin-bottom: 0.4rem;">⚡ Krishna · AI &amp; Web Dev</h2>
+      <p>Private GitHub Backend + Public Edge Frontend · 100% Static &amp; Fast</p>
+    </div>
   </section>
 
   <section style="margin-bottom: 3rem;">

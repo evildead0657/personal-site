@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Privacy Policy | Krishna" description="Privacy Policy">
+  <h1 style="font-size: 2rem; margin-bottom: 1rem;">Privacy Policy</h1>
+  <p style="color: var(--muted); margin-bottom: 1.5rem;">
+    Last updated: {new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}
+  </p>
+
+  <div class="card">
+    <h2 style="margin-bottom: 0.5rem;">1. Information We Collect</h2>
+    <p style="color: var(--muted); margin-bottom: 1.25rem;">
+      Yeh website ek personal portfolio aur blog hai. Hum bina aapki permission ke koi personal data collect ya sell nahi karte.
+    </p>
+
+    <h2 style="margin-bottom: 0.5rem;">2. External Links</h2>
+    <p style="color: var(--muted); margin-bottom: 1.25rem;">
+      Is site par GitHub, LinkedIn, ya other external websites ke links ho sakte hain. Unki privacy policies alag hoti hain.
+    </p>
+
+    <h2 style="margin-bottom: 0.5rem;">3. Contact</h2>
+    <p style="color: var(--muted);">
+      Kisi bhi privacy-related sawaal ke liye aap <a href="mailto:innocentkrishna424@gmail.com">innocentkrishna424@gmail.com</a> par contact kar sakte hain.
+    </p>
+  </div>
+</Layout>

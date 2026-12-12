@@ -109,9 +109,10 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
   <body>
     <header>
       <nav>
-        <a href="/" class="brand">My Space</a>
+        <a href="/" class="brand">Krishna</a>
         <div class="nav-links">
           <a href="/">Home</a>
+          <a href="/about">About</a>
           <a href="/articles">Articles</a>
           <a href="/projects">Projects</a>
           <a href="/contact">Contact</a>
@@ -122,7 +123,7 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
       <slot />
     </main>
     <footer>
-      <p>© {new Date().getFullYear()} My Space. All rights reserved.</p>
+      <p>© {new Date().getFullYear()} Krishna. All rights reserved. · <a href="/privacy">Privacy Policy</a></p>
     </footer>
   </body>
 </html>

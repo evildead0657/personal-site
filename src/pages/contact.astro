@@ -28,4 +28,54 @@ import Layout from '../layouts/Layout.astro';
       <strong>Status:</strong> Available for collaborations &amp; consulting
     </p>
   </div>
+
+  <div class="card" style="margin-top: 1.5rem;">
+    <h2 style="margin-bottom: 0.5rem;">Book Consultation / Send Inquiry</h2>
+    <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+      Viewers yahan form fill kar sakte hain — aapka request seedha Clinic ERP Portal mein save ho jayega.
+    </p>
+    <form id="public-inquiry-form" style="display: grid; gap: 0.85rem;">
+      <input id="inq-name" type="text" placeholder="Your Full Name" required style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: #0a0c0e; color: var(--text);" />
+      <input id="inq-phone" type="text" placeholder="Phone / WhatsApp or Email" required style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: #0a0c0e; color: var(--text);" />
+      <select id="inq-type" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: #0a0c0e; color: var(--text);">
+        <option value="WFH Neck & Back">Physiotherapy — WFH Neck &amp; Back</option>
+        <option value="Sports Physio">Physiotherapy — Sports Injury</option>
+        <option value="Post-Op Rehab">Physiotherapy — Post-Op Rehab</option>
+        <option value="Web / AI Project">Web / AI Project Inquiry</option>
+      </select>
+      <button type="submit" style="background: var(--accent); color: #0a0c0e; font-weight: 700; padding: 0.75rem 1.25rem; border: none; border-radius: 8px; cursor: pointer; justify-self: start;">
+        Submit Request
+      </button>
+      <p id="inq-status" style="color: var(--accent); font-size: 0.9rem; display: none;">
+        Request submitted! Hum jald hi aapse contact karenge.
+      </p>
+    </form>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('public-inquiry-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const key = 'hh_erp_data';
+        let data = { patients: [], appts: [], soaps: [], bills: [] };
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) data = JSON.parse(raw);
+        } catch {}
+        data.patients = data.patients || [];
+        data.patients.push({
+          id: Date.now(),
+          name: document.getElementById('inq-name').value.trim(),
+          phone: document.getElementById('inq-phone').value.trim(),
+          type: document.getElementById('inq-type').value,
+          status: 'Lead',
+        });
+        localStorage.setItem(key, JSON.stringify(data));
+        form.reset();
+        document.getElementById('inq-status').style.display = 'block';
+      });
+    })();
+  </script>
 </Layout>

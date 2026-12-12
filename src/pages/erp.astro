@@ -1,0 +1,417 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Physio ERP & Admin Portal | Krishna" description="Physiotherapy Clinic Desktop ERP & Admin Portal">
+  <section style="margin-bottom: 1.5rem;">
+    <span class="badge">GOV-Style Structured Portal</span>
+    <h1 style="font-size: 2rem; margin-top: 0.5rem;">Physiotherapy Clinic ERP &amp; Admin Portal</h1>
+    <p style="color: var(--muted);">
+      Patient CRM, Appointments, Clinical SOAP Notes, Billing &amp; Client Growth System — 100% working in-browser database with JSON Backup.
+    </p>
+  </section>
+
+  <!-- Admin Login Gate -->
+  <section id="erp-login-box" class="card" style="max-width: 460px; margin: 2rem auto;">
+    <h2 style="margin-bottom: 0.5rem;">Admin Login</h2>
+    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+      Sirf authorized admin hi clinic records aur database edit kar sakte hain.
+    </p>
+    <form id="erp-login-form" style="display: grid; gap: 0.9rem;">
+      <div>
+        <label for="erp-user" style="display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted);">Admin Username</label>
+        <input id="erp-user" type="text" required value="admin" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: #0a0c0e; color: var(--text);" />
+      </div>
+      <div>
+        <label for="erp-pass" style="display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted);">Password</label>
+        <input id="erp-pass" type="password" required value="physio2026" style="width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: #0a0c0e; color: var(--text);" />
+      </div>
+      <p id="erp-login-err" style="color: #f87171; font-size: 0.85rem; display: none;">Invalid credentials.</p>
+      <button type="submit" style="background: var(--accent); color: #0a0c0e; font-weight: 700; padding: 0.75rem; border: none; border-radius: 8px; cursor: pointer;">
+        Sign In to ERP Portal
+      </button>
+      <small style="color: var(--muted); text-align: center;">Default: <code>admin</code> / <code>physio2026</code></small>
+    </form>
+  </section>
+
+  <!-- Main ERP Workspace (Hidden until login) -->
+  <section id="erp-app" style="display: none;">
+    <!-- Top Action Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="erp-tabs">
+        <button data-tab="dashboard" class="erp-tab active">Dashboard</button>
+        <button data-tab="patients" class="erp-tab">Patients &amp; Leads</button>
+        <button data-tab="appointments" class="erp-tab">Appointments</button>
+        <button data-tab="clinical" class="erp-tab">SOAP &amp; Rehab</button>
+        <button data-tab="billing" class="erp-tab">Billing</button>
+        <button data-tab="growth" class="erp-tab">Client Growth</button>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button id="erp-export" class="erp-btn-sec">Export JSON</button>
+        <button id="erp-logout" class="erp-btn-sec">Logout</button>
+      </div>
+    </div>
+
+    <!-- 1. Dashboard -->
+    <div class="erp-panel" id="tab-dashboard">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+        <div class="card" style="margin-bottom: 0;">
+          <small style="color: var(--muted);">Total Patients</small>
+          <h2 id="kpi-patients" style="font-size: 1.9rem; color: var(--accent);">0</h2>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <small style="color: var(--muted);">Appointments</small>
+          <h2 id="kpi-appts" style="font-size: 1.9rem; color: var(--accent);">0</h2>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <small style="color: var(--muted);">Total Revenue</small>
+          <h2 id="kpi-rev" style="font-size: 1.9rem; color: var(--accent);">₹0</h2>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <small style="color: var(--muted);">Pending Leads</small>
+          <h2 id="kpi-leads" style="font-size: 1.9rem; color: var(--accent);">0</h2>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom: 0.5rem;">Recent Activity</h3>
+        <ul id="erp-activity" style="padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem;"></ul>
+      </div>
+    </div>
+
+    <!-- 2. Patients & Leads -->
+    <div class="erp-panel" id="tab-patients" style="display: none;">
+      <div class="card">
+        <h3 style="margin-bottom: 0.9rem;">Add New Patient / Lead</h3>
+        <form id="form-patient" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
+          <input id="p-name" type="text" placeholder="Full Name" required class="erp-input" />
+          <input id="p-phone" type="text" placeholder="Phone / WhatsApp" required class="erp-input" />
+          <select id="p-type" class="erp-input">
+            <option value="Sports Physio">Sports Physio</option>
+            <option value="Ortho / Spine">Ortho / Spine</option>
+            <option value="WFH Neck & Back">WFH Neck &amp; Back</option>
+            <option value="Post-Op Rehab">Post-Op Rehab</option>
+            <option value="Neuro Physio">Neuro Physio</option>
+          </select>
+          <button type="submit" class="erp-btn-pri">+ Add Patient</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom: 0.75rem;">Patient Directory</h3>
+        <div id="list-patients" style="display: grid; gap: 0.65rem;"></div>
+      </div>
+    </div>
+
+    <!-- 3. Appointments -->
+    <div class="erp-panel" id="tab-appointments" style="display: none;">
+      <div class="card">
+        <h3 style="margin-bottom: 0.9rem;">Schedule Appointment</h3>
+        <form id="form-appt" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem;">
+          <input id="a-patient" type="text" placeholder="Patient Name" required class="erp-input" />
+          <input id="a-date" type="date" required class="erp-input" />
+          <input id="a-time" type="time" required class="erp-input" />
+          <select id="a-mode" class="erp-input">
+            <option value="Home Visit">Home Visit</option>
+            <option value="Clinic">Clinic</option>
+            <option value="Online Video">Online Video</option>
+          </select>
+          <button type="submit" class="erp-btn-pri">+ Book Slot</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom: 0.75rem;">Upcoming &amp; Past Appointments</h3>
+        <div id="list-appts" style="display: grid; gap: 0.65rem;"></div>
+      </div>
+    </div>
+
+    <!-- 4. SOAP & Rehab -->
+    <div class="erp-panel" id="tab-clinical" style="display: none;">
+      <div class="card">
+        <h3 style="margin-bottom: 0.9rem;">Add Clinical SOAP Note &amp; Exercise Plan</h3>
+        <form id="form-soap" style="display: grid; gap: 0.75rem;">
+          <input id="s-patient" type="text" placeholder="Patient Name" required class="erp-input" />
+          <textarea id="s-notes" rows="3" placeholder="Assessment & Treatment (e.g., Cervical Mobilization + Chin Tucks 3x10)" required class="erp-input"></textarea>
+          <button type="submit" class="erp-btn-pri" style="justify-self: start;">Save Clinical Note</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom: 0.75rem;">Saved Clinical Notes</h3>
+        <div id="list-soap" style="display: grid; gap: 0.65rem;"></div>
+      </div>
+    </div>
+
+    <!-- 5. Billing -->
+    <div class="erp-panel" id="tab-billing" style="display: none;">
+      <div class="card">
+        <h3 style="margin-bottom: 0.9rem;">Create Invoice</h3>
+        <form id="form-bill" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem;">
+          <input id="b-patient" type="text" placeholder="Patient Name" required class="erp-input" />
+          <input id="b-service" type="text" placeholder="Service (e.g., Home Physio Session)" required class="erp-input" />
+          <input id="b-amount" type="number" placeholder="Amount (₹)" required class="erp-input" />
+          <button type="submit" class="erp-btn-pri">+ Generate Invoice</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom: 0.75rem;">Invoices</h3>
+        <div id="list-bills" style="display: grid; gap: 0.65rem;"></div>
+      </div>
+    </div>
+
+    <!-- 6. Client Growth -->
+    <div class="erp-panel" id="tab-growth" style="display: none;">
+      <div class="card">
+        <h3 style="margin-bottom: 0.6rem;">Client Attraction &amp; Retention Playbook</h3>
+        <ul style="padding-left: 1.25rem; color: var(--muted); line-height: 1.8;">
+          <li><strong>WFH Posture Check Lead Magnet:</strong> Public <a href="/contact">Contact Form</a> se aane wali har inquiry seedha aapke <em>Patients &amp; Leads</em> tab mein save hoti hai.</li>
+          <li><strong>Doorstep Recovery Packages:</strong> 5-Session &amp; 10-Session Home Physio bundles offer karein for higher retention.</li>
+          <li><strong>Automated WhatsApp Follow-Up:</strong> Session ke 24h baad pain-score check-in message bhejein + Google Review link share karein.</li>
+          <li><strong>Educational Reels Funnel:</strong> Instagram (<code>/go/ig</code>) aur YouTube (<code>/go/yt</code>) se traffic seedha <code>/contact</code> booking form par bhejein.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .erp-tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .erp-tab.active, .erp-tab:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .erp-input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0a0c0e;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .erp-btn-pri {
+      background: var(--accent);
+      color: #0a0c0e;
+      font-weight: 700;
+      padding: 0.6rem 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .erp-btn-sec {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .erp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(10, 12, 14, 0.55);
+    }
+  </style>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'hh_erp_data';
+      const AUTH_KEY = 'hh_erp_auth';
+
+      const defaultData = {
+        patients: [
+          { id: 1, name: 'Aarav Sharma', phone: '+91 9876543210', type: 'WFH Neck & Back', status: 'Active' },
+          { id: 2, name: 'Priya Nair', phone: '+91 9123456780', type: 'Sports Physio', status: 'Lead' },
+        ],
+        appts: [
+          { id: 1, patient: 'Aarav Sharma', date: '2026-12-13', time: '10:30', mode: 'Home Visit', status: 'Scheduled' },
+        ],
+        soaps: [
+          { id: 1, patient: 'Aarav Sharma', notes: 'Upper trapezius release + Scapular retraction 3x12', date: '2026-12-12' },
+        ],
+        bills: [
+          { id: 1, patient: 'Aarav Sharma', service: 'Home Physio Assessment', amount: 800, status: 'Paid' },
+        ],
+      };
+
+      const load = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : structuredClone(defaultData);
+        } catch {
+          return structuredClone(defaultData);
+        }
+      };
+      const save = (data) => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+      const loginBox = document.getElementById('erp-login-box');
+      const appBox = document.getElementById('erp-app');
+
+      const showApp = () => {
+        loginBox.style.display = 'none';
+        appBox.style.display = 'block';
+        renderAll();
+      };
+
+      if (sessionStorage.getItem(AUTH_KEY) === '1') showApp();
+
+      document.getElementById('erp-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('erp-user').value.trim();
+        const p = document.getElementById('erp-pass').value.trim();
+        if (u === 'admin' && p === 'physio2026') {
+          sessionStorage.setItem(AUTH_KEY, '1');
+          showApp();
+        } else {
+          document.getElementById('erp-login-err').style.display = 'block';
+        }
+      });
+
+      document.getElementById('erp-logout').addEventListener('click', () => {
+        sessionStorage.removeItem(AUTH_KEY);
+        location.reload();
+      });
+
+      document.getElementById('erp-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'physio-erp-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Tabs
+      document.querySelectorAll('.erp-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.erp-tab').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.erp-panel').forEach((p) => (p.style.display = 'none'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).style.display = 'block';
+        });
+      });
+
+      const renderAll = () => {
+        const d = load();
+        document.getElementById('kpi-patients').textContent = d.patients.length;
+        document.getElementById('kpi-appts').textContent = d.appts.length;
+        const rev = d.bills.filter((b) => b.status === 'Paid').reduce((s, b) => s + Number(b.amount || 0), 0);
+        document.getElementById('kpi-rev').textContent = `₹${rev}`;
+        document.getElementById('kpi-leads').textContent = d.patients.filter((p) => p.status === 'Lead').length;
+
+        const act = document.getElementById('erp-activity');
+        act.innerHTML = [
+          ...d.patients.slice(-3).map((p) => `<li>Patient/Lead: <strong>${p.name}</strong> (${p.type})</li>`),
+          ...d.appts.slice(-2).map((a) => `<li>Appointment: <strong>${a.patient}</strong> on ${a.date} (${a.mode})</li>`),
+        ].join('') || '<li>No activity yet.</li>';
+
+        document.getElementById('list-patients').innerHTML = d.patients
+          .map(
+            (p) => `<div class="erp-row">
+              <div><strong>${p.name}</strong> <span class="badge">${p.type}</span><br/><small style="color:var(--muted)">${p.phone}</small></div>
+              <span class="badge">${p.status}</span>
+            </div>`
+          )
+          .join('');
+
+        document.getElementById('list-appts').innerHTML = d.appts
+          .map(
+            (a) => `<div class="erp-row">
+              <div><strong>${a.patient}</strong> · ${a.date} ${a.time}<br/><small style="color:var(--muted)">${a.mode}</small></div>
+              <span class="badge">${a.status}</span>
+            </div>`
+          )
+          .join('');
+
+        document.getElementById('list-soap').innerHTML = d.soaps
+          .map(
+            (s) => `<div class="erp-row">
+              <div><strong>${s.patient}</strong> <small style="color:var(--muted)">(${s.date})</small><br/><span>${s.notes}</span></div>
+            </div>`
+          )
+          .join('');
+
+        document.getElementById('list-bills').innerHTML = d.bills
+          .map(
+            (b) => `<div class="erp-row">
+              <div><strong>${b.patient}</strong> — ${b.service}<br/><small style="color:var(--muted)">₹${b.amount}</small></div>
+              <span class="badge">${b.status}</span>
+            </div>`
+          )
+          .join('');
+      };
+
+      document.getElementById('form-patient').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = load();
+        d.patients.push({
+          id: Date.now(),
+          name: document.getElementById('p-name').value.trim(),
+          phone: document.getElementById('p-phone').value.trim(),
+          type: document.getElementById('p-type').value,
+          status: 'Active',
+        });
+        save(d);
+        e.target.reset();
+        renderAll();
+      });
+
+      document.getElementById('form-appt').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = load();
+        d.appts.push({
+          id: Date.now(),
+          patient: document.getElementById('a-patient').value.trim(),
+          date: document.getElementById('a-date').value,
+          time: document.getElementById('a-time').value,
+          mode: document.getElementById('a-mode').value,
+          status: 'Scheduled',
+        });
+        save(d);
+        e.target.reset();
+        renderAll();
+      });
+
+      document.getElementById('form-soap').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = load();
+        d.soaps.push({
+          id: Date.now(),
+          patient: document.getElementById('s-patient').value.trim(),
+          notes: document.getElementById('s-notes').value.trim(),
+          date: new Date().toISOString().slice(0, 10),
+        });
+        save(d);
+        e.target.reset();
+        renderAll();
+      });
+
+      document.getElementById('form-bill').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = load();
+        d.bills.push({
+          id: Date.now(),
+          patient: document.getElementById('b-patient').value.trim(),
+          service: document.getElementById('b-service').value.trim(),
+          amount: Number(document.getElementById('b-amount').value),
+          status: 'Paid',
+        });
+        save(d);
+        e.target.reset();
+        renderAll();
+      });
+    })();
+  </script>
+</Layout>

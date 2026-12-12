@@ -20,16 +20,16 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <style>
+    <style is:global>
       :root {
-        --bg: #0c0d10;
-        --surface: rgba(22, 24, 29, 0.78);
-        --surface-hover: rgba(28, 31, 38, 0.92);
-        --text: #e8eaed;
-        --muted: #9aa0aa;
-        --accent: #d6ad59;
-        --accent-soft: rgba(214, 173, 89, 0.12);
-        --border: rgba(255, 255, 255, 0.08);
+        --bg: #0a0c0e;
+        --surface: rgba(18, 22, 26, 0.82);
+        --surface-hover: rgba(24, 30, 36, 0.94);
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #34d399;
+        --accent-soft: rgba(52, 211, 153, 0.12);
+        --border: rgba(52, 211, 153, 0.16);
       }
       * {
         box-sizing: border-box;
@@ -53,13 +53,14 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
         font-family: 'Space Grotesk', system-ui, sans-serif;
         letter-spacing: -0.02em;
       }
-      a {
+      a, a:visited {
         color: var(--accent);
         text-decoration: none;
-        transition: color 0.2s ease, opacity 0.2s ease;
+        transition: color 0.2s ease, text-shadow 0.25s ease, opacity 0.2s ease;
       }
       a:hover {
-        opacity: 0.9;
+        color: #6ee7b7;
+        text-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
       }
       header {
         position: sticky;
@@ -124,24 +125,35 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
         padding: 1.4rem;
         margin-bottom: 1rem;
         transform-style: preserve-3d;
+        animation: cardEnter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
                     border-color 0.25s ease,
                     background 0.25s ease,
                     box-shadow 0.25s ease;
         will-change: transform;
       }
+      @keyframes cardEnter {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
       .card:hover {
         background: var(--surface-hover);
-        border-color: rgba(214, 173, 89, 0.38);
-        box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.7),
-                    0 0 24px -10px rgba(214, 173, 89, 0.18);
+        border-color: rgba(52, 211, 153, 0.45);
+        box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.75),
+                    0 0 24px -8px rgba(52, 211, 153, 0.22);
       }
 
       .badge {
         display: inline-block;
         background: var(--accent-soft);
         color: var(--accent);
-        border: 1px solid rgba(214, 173, 89, 0.22);
+        border: 1px solid rgba(52, 211, 153, 0.25);
         padding: 0.22rem 0.65rem;
         border-radius: 999px;
         font-size: 0.78rem;
@@ -190,7 +202,7 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
         position: absolute;
         inset: 0;
         padding: 1.5rem;
-        background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(214, 173, 89, 0.14), rgba(12, 13, 16, 0.96) 75%);
+        background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.16), rgba(10, 12, 14, 0.96) 75%);
         color: var(--accent);
         pointer-events: none;
         clip-path: circle(0px at var(--mx, 50%) var(--my, 50%));
@@ -314,7 +326,7 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
                 const d = Math.hypot(dx, dy);
                 if (d < scale * 0.62) {
                   const alpha = (1 - d / (scale * 0.62)) * 0.14;
-                  ctx.strokeStyle = `rgba(214, 173, 89, ${alpha})`;
+                  ctx.strokeStyle = `rgba(52, 211, 153, ${alpha})`;
                   ctx.beginPath();
                   ctx.moveTo(projected[i].sx, projected[i].sy);
                   ctx.lineTo(projected[j].sx, projected[j].sy);
@@ -326,7 +338,7 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
             // Soft 3D vertices
             for (const pt of projected) {
               const alpha = Math.max(0.08, (pt.z + 1.2) * 0.18);
-              ctx.fillStyle = `rgba(214, 173, 89, ${alpha})`;
+              ctx.fillStyle = `rgba(52, 211, 153, ${alpha})`;
               ctx.beginPath();
               ctx.arc(pt.sx, pt.sy, pt.z > 0 ? 2.1 : 1.3, 0, Math.PI * 2);
               ctx.fill();
@@ -339,7 +351,7 @@ const { title, description = "Personal Blog, Projects & Portfolio" } = Astro.pro
               rp.alpha *= 0.95;
               ctx.beginPath();
               ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-              ctx.strokeStyle = `rgba(214, 173, 89, ${rp.alpha})`;
+              ctx.strokeStyle = `rgba(52, 211, 153, ${rp.alpha})`;
               ctx.lineWidth = 1.2;
               ctx.stroke();
               if (rp.alpha < 0.015) ripples.splice(i, 1);

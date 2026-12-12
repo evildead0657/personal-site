@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const links = [
+  {
+    label: 'Portfolio & Blog',
+    short: '/go/site',
+    href: '/go/site',
+    desc: 'Main website, articles & projects',
+  },
+  {
+    label: 'Instagram',
+    short: '/go/ig',
+    href: '/go/ig',
+    desc: '@the.black.tear.boy — Reels & visual notes',
+  },
+  {
+    label: 'GitHub',
+    short: '/go/gh',
+    href: '/go/gh',
+    desc: 'Code, automation & open-source repos',
+  },
+  {
+    label: 'WordPress',
+    short: '/go/wp',
+    href: '/go/wp',
+    desc: 'Published WordPress space',
+  },
+  {
+    label: 'Contact Me',
+    short: '/go/contact',
+    href: '/go/contact',
+    desc: 'Collaborations & inquiries',
+  },
+];
+---
+
+<Layout title="Links | Krishna" description="Official links and short URLs for Krishna Kumar">
+  <section style="text-align: center; margin-bottom: 2rem;">
+    <h1 data-text-hover style="font-size: 2rem; margin-bottom: 0.5rem;">Krishna Kumar</h1>
+    <p style="color: var(--muted);">AI &amp; Web Developer · Official Links (Ad-Free)</p>
+  </section>
+
+  <section style="display: grid; gap: 0.9rem;">
+    {links.map((item) => (
+      <a
+        href={item.href}
+        target={item.href.startsWith('/go/') && item.short !== '/go/contact' && item.short !== '/go/site' ? '_blank' : '_self'}
+        rel="noopener noreferrer"
+        class="card"
+        data-force
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; text-decoration: none;"
+      >
+        <div>
+          <h2 style="font-size: 1.1rem; color: var(--text); margin-bottom: 0.2rem;">{item.label}</h2>
+          <p style="color: var(--muted); font-size: 0.9rem;">{item.desc}</p>
+        </div>
+        <span class="badge">{item.short}</span>
+      </a>
+    ))}
+  </section>
+</Layout>

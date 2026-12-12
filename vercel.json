@@ -1,5 +1,32 @@
 {
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
-  "framework": "astro"
+  "framework": "astro",
+  "redirects": [
+    {
+      "source": "/go/ig",
+      "destination": "https://instagram.com/the.black.tear.boy",
+      "permanent": false
+    },
+    {
+      "source": "/go/gh",
+      "destination": "https://github.com/evildead0657",
+      "permanent": false
+    },
+    {
+      "source": "/go/wp",
+      "destination": "https://anhsirkramuk.wordpress.com",
+      "permanent": false
+    },
+    {
+      "source": "/go/site",
+      "destination": "https://personal-site-sigma-ivory.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/go/contact",
+      "destination": "https://personal-site-sigma-ivory.vercel.app/contact",
+      "permanent": false
+    }
+  ]
 }

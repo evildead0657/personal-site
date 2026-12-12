@@ -53,28 +53,34 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <script>
+    import { supabase, isSupabaseConfigured } from '../lib/supabase';
+
     (() => {
       const form = document.getElementById('public-inquiry-form');
       if (!form) return;
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const key = 'hh_erp_data';
-        let data = { patients: [], appts: [], soaps: [], bills: [] };
-        try {
-          const raw = localStorage.getItem(key);
-          if (raw) data = JSON.parse(raw);
-        } catch {}
-        data.patients = data.patients || [];
-        data.patients.push({
-          id: Date.now(),
-          name: document.getElementById('inq-name').value.trim(),
-          phone: document.getElementById('inq-phone').value.trim(),
-          type: document.getElementById('inq-type').value,
-          status: 'Lead',
-        });
-        localStorage.setItem(key, JSON.stringify(data));
-        form.reset();
-        document.getElementById('inq-status').style.display = 'block';
+        const name = (document.getElementById('inq-name') as HTMLInputElement).value.trim();
+        const phone = (document.getElementById('inq-phone') as HTMLInputElement).value.trim();
+        const type = (document.getElementById('inq-type') as HTMLSelectElement).value;
+
+        if (isSupabaseConfigured && supabase) {
+          await supabase.from('patients').insert([{ name, phone, type, status: 'Lead' }]);
+        } else {
+          const key = 'hh_erp_data';
+          let data: any = { patients: [], appts: [], soaps: [], bills: [] };
+          try {
+            const raw = localStorage.getItem(key);
+            if (raw) data = JSON.parse(raw);
+          } catch {}
+          data.patients = data.patients || [];
+          data.patients.push({ id: Date.now(), name, phone, type, status: 'Lead' });
+          localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        (form as HTMLFormElement).reset();
+        const statusEl = document.getElementById('inq-status');
+        if (statusEl) statusEl.style.display = 'block';
       });
     })();
   </script>

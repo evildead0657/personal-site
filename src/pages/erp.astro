@@ -225,6 +225,8 @@ import Layout from '../layouts/Layout.astro';
   </style>
 
   <script>
+    import { supabase, isSupabaseConfigured } from '../lib/supabase';
+
     (() => {
       const STORAGE_KEY = 'hh_erp_data';
       const AUTH_KEY = 'hh_erp_auth';
@@ -245,7 +247,7 @@ import Layout from '../layouts/Layout.astro';
         ],
       };
 
-      const load = () => {
+      const loadLocal = () => {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           return raw ? JSON.parse(raw) : structuredClone(defaultData);
@@ -253,10 +255,26 @@ import Layout from '../layouts/Layout.astro';
           return structuredClone(defaultData);
         }
       };
-      const save = (data) => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const saveLocal = (data: any) => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 
-      const loginBox = document.getElementById('erp-login-box');
-      const appBox = document.getElementById('erp-app');
+      const loadCloud = async () => {
+        if (!supabase) return loadLocal();
+        const [p, a, s, b] = await Promise.all([
+          supabase.from('patients').select('*').order('id', { ascending: false }),
+          supabase.from('appointments').select('*').order('id', { ascending: false }),
+          supabase.from('clinical_notes').select('*').order('id', { ascending: false }),
+          supabase.from('invoices').select('*').order('id', { ascending: false }),
+        ]);
+        return {
+          patients: p.data || [],
+          appts: a.data || [],
+          soaps: s.data || [],
+          bills: b.data || [],
+        };
+      };
+
+      const loginBox = document.getElementById('erp-login-box')!;
+      const appBox = document.getElementById('erp-app')!;
 
       const showApp = () => {
         loginBox.style.display = 'none';
@@ -264,27 +282,46 @@ import Layout from '../layouts/Layout.astro';
         renderAll();
       };
 
-      if (sessionStorage.getItem(AUTH_KEY) === '1') showApp();
+      (async () => {
+        if (isSupabaseConfigured && supabase) {
+          const { data } = await supabase.auth.getSession();
+          if (data.session) showApp();
+        } else if (sessionStorage.getItem(AUTH_KEY) === '1') {
+          showApp();
+        }
+      })();
 
-      document.getElementById('erp-login-form').addEventListener('submit', (e) => {
+      document.getElementById('erp-login-form')!.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const u = document.getElementById('erp-user').value.trim();
-        const p = document.getElementById('erp-pass').value.trim();
-        if (u === 'admin' && p === 'physio2026') {
+        const u = (document.getElementById('erp-user') as HTMLInputElement).value.trim();
+        const p = (document.getElementById('erp-pass') as HTMLInputElement).value.trim();
+        const errEl = document.getElementById('erp-login-err')!;
+
+        if (isSupabaseConfigured && supabase) {
+          const { error } = await supabase.auth.signInWithPassword({ email: u, password: p });
+          if (error) {
+            errEl.textContent = error.message;
+            errEl.style.display = 'block';
+          } else {
+            showApp();
+          }
+        } else if (u === 'admin' && p === 'physio2026') {
           sessionStorage.setItem(AUTH_KEY, '1');
           showApp();
         } else {
-          document.getElementById('erp-login-err').style.display = 'block';
+          errEl.style.display = 'block';
         }
       });
 
-      document.getElementById('erp-logout').addEventListener('click', () => {
+      document.getElementById('erp-logout')!.addEventListener('click', async () => {
+        if (isSupabaseConfigured && supabase) await supabase.auth.signOut();
         sessionStorage.removeItem(AUTH_KEY);
         location.reload();
       });
 
-      document.getElementById('erp-export').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' });
+      document.getElementById('erp-export')!.addEventListener('click', async () => {
+        const d = isSupabaseConfigured ? await loadCloud() : loadLocal();
+        const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -293,59 +330,59 @@ import Layout from '../layouts/Layout.astro';
         URL.revokeObjectURL(url);
       });
 
-      // Tabs
       document.querySelectorAll('.erp-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.erp-tab').forEach((b) => b.classList.remove('active'));
-          document.querySelectorAll('.erp-panel').forEach((p) => (p.style.display = 'none'));
+          document.querySelectorAll('.erp-panel').forEach((p) => ((p as HTMLElement).style.display = 'none'));
           btn.classList.add('active');
-          document.getElementById(`tab-${btn.dataset.tab}`).style.display = 'block';
+          const tab = (btn as HTMLElement).dataset.tab;
+          document.getElementById(`tab-${tab}`)!.style.display = 'block';
         });
       });
 
-      const renderAll = () => {
-        const d = load();
-        document.getElementById('kpi-patients').textContent = d.patients.length;
-        document.getElementById('kpi-appts').textContent = d.appts.length;
-        const rev = d.bills.filter((b) => b.status === 'Paid').reduce((s, b) => s + Number(b.amount || 0), 0);
-        document.getElementById('kpi-rev').textContent = `₹${rev}`;
-        document.getElementById('kpi-leads').textContent = d.patients.filter((p) => p.status === 'Lead').length;
+      const renderAll = async () => {
+        const d = isSupabaseConfigured ? await loadCloud() : loadLocal();
+        document.getElementById('kpi-patients')!.textContent = String(d.patients.length);
+        document.getElementById('kpi-appts')!.textContent = String(d.appts.length);
+        const rev = d.bills.filter((b: any) => b.status === 'Paid').reduce((s: number, b: any) => s + Number(b.amount || 0), 0);
+        document.getElementById('kpi-rev')!.textContent = `₹${rev}`;
+        document.getElementById('kpi-leads')!.textContent = String(d.patients.filter((p: any) => p.status === 'Lead').length);
 
-        const act = document.getElementById('erp-activity');
+        const act = document.getElementById('erp-activity')!;
         act.innerHTML = [
-          ...d.patients.slice(-3).map((p) => `<li>Patient/Lead: <strong>${p.name}</strong> (${p.type})</li>`),
-          ...d.appts.slice(-2).map((a) => `<li>Appointment: <strong>${a.patient}</strong> on ${a.date} (${a.mode})</li>`),
+          ...d.patients.slice(0, 3).map((p: any) => `<li>Patient/Lead: <strong>${p.name}</strong> (${p.type})</li>`),
+          ...d.appts.slice(0, 2).map((a: any) => `<li>Appointment: <strong>${a.patient}</strong> on ${a.date} (${a.mode})</li>`),
         ].join('') || '<li>No activity yet.</li>';
 
-        document.getElementById('list-patients').innerHTML = d.patients
+        document.getElementById('list-patients')!.innerHTML = d.patients
           .map(
-            (p) => `<div class="erp-row">
+            (p: any) => `<div class="erp-row">
               <div><strong>${p.name}</strong> <span class="badge">${p.type}</span><br/><small style="color:var(--muted)">${p.phone}</small></div>
               <span class="badge">${p.status}</span>
             </div>`
           )
           .join('');
 
-        document.getElementById('list-appts').innerHTML = d.appts
+        document.getElementById('list-appts')!.innerHTML = d.appts
           .map(
-            (a) => `<div class="erp-row">
+            (a: any) => `<div class="erp-row">
               <div><strong>${a.patient}</strong> · ${a.date} ${a.time}<br/><small style="color:var(--muted)">${a.mode}</small></div>
               <span class="badge">${a.status}</span>
             </div>`
           )
           .join('');
 
-        document.getElementById('list-soap').innerHTML = d.soaps
+        document.getElementById('list-soap')!.innerHTML = d.soaps
           .map(
-            (s) => `<div class="erp-row">
+            (s: any) => `<div class="erp-row">
               <div><strong>${s.patient}</strong> <small style="color:var(--muted)">(${s.date})</small><br/><span>${s.notes}</span></div>
             </div>`
           )
           .join('');
 
-        document.getElementById('list-bills').innerHTML = d.bills
+        document.getElementById('list-bills')!.innerHTML = d.bills
           .map(
-            (b) => `<div class="erp-row">
+            (b: any) => `<div class="erp-row">
               <div><strong>${b.patient}</strong> — ${b.service}<br/><small style="color:var(--muted)">₹${b.amount}</small></div>
               <span class="badge">${b.status}</span>
             </div>`
@@ -353,63 +390,79 @@ import Layout from '../layouts/Layout.astro';
           .join('');
       };
 
-      document.getElementById('form-patient').addEventListener('submit', (e) => {
+      document.getElementById('form-patient')!.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const d = load();
-        d.patients.push({
-          id: Date.now(),
-          name: document.getElementById('p-name').value.trim(),
-          phone: document.getElementById('p-phone').value.trim(),
-          type: document.getElementById('p-type').value,
+        const item = {
+          name: (document.getElementById('p-name') as HTMLInputElement).value.trim(),
+          phone: (document.getElementById('p-phone') as HTMLInputElement).value.trim(),
+          type: (document.getElementById('p-type') as HTMLSelectElement).value,
           status: 'Active',
-        });
-        save(d);
-        e.target.reset();
+        };
+        if (isSupabaseConfigured && supabase) {
+          await supabase.from('patients').insert([item]);
+        } else {
+          const d = loadLocal();
+          d.patients.push({ id: Date.now(), ...item });
+          saveLocal(d);
+        }
+        (e.target as HTMLFormElement).reset();
         renderAll();
       });
 
-      document.getElementById('form-appt').addEventListener('submit', (e) => {
+      document.getElementById('form-appt')!.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const d = load();
-        d.appts.push({
-          id: Date.now(),
-          patient: document.getElementById('a-patient').value.trim(),
-          date: document.getElementById('a-date').value,
-          time: document.getElementById('a-time').value,
-          mode: document.getElementById('a-mode').value,
+        const item = {
+          patient: (document.getElementById('a-patient') as HTMLInputElement).value.trim(),
+          date: (document.getElementById('a-date') as HTMLInputElement).value,
+          time: (document.getElementById('a-time') as HTMLInputElement).value,
+          mode: (document.getElementById('a-mode') as HTMLSelectElement).value,
           status: 'Scheduled',
-        });
-        save(d);
-        e.target.reset();
+        };
+        if (isSupabaseConfigured && supabase) {
+          await supabase.from('appointments').insert([item]);
+        } else {
+          const d = loadLocal();
+          d.appts.push({ id: Date.now(), ...item });
+          saveLocal(d);
+        }
+        (e.target as HTMLFormElement).reset();
         renderAll();
       });
 
-      document.getElementById('form-soap').addEventListener('submit', (e) => {
+      document.getElementById('form-soap')!.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const d = load();
-        d.soaps.push({
-          id: Date.now(),
-          patient: document.getElementById('s-patient').value.trim(),
-          notes: document.getElementById('s-notes').value.trim(),
+        const item = {
+          patient: (document.getElementById('s-patient') as HTMLInputElement).value.trim(),
+          notes: (document.getElementById('s-notes') as HTMLTextAreaElement).value.trim(),
           date: new Date().toISOString().slice(0, 10),
-        });
-        save(d);
-        e.target.reset();
+        };
+        if (isSupabaseConfigured && supabase) {
+          await supabase.from('clinical_notes').insert([item]);
+        } else {
+          const d = loadLocal();
+          d.soaps.push({ id: Date.now(), ...item });
+          saveLocal(d);
+        }
+        (e.target as HTMLFormElement).reset();
         renderAll();
       });
 
-      document.getElementById('form-bill').addEventListener('submit', (e) => {
+      document.getElementById('form-bill')!.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const d = load();
-        d.bills.push({
-          id: Date.now(),
-          patient: document.getElementById('b-patient').value.trim(),
-          service: document.getElementById('b-service').value.trim(),
-          amount: Number(document.getElementById('b-amount').value),
+        const item = {
+          patient: (document.getElementById('b-patient') as HTMLInputElement).value.trim(),
+          service: (document.getElementById('b-service') as HTMLInputElement).value.trim(),
+          amount: Number((document.getElementById('b-amount') as HTMLInputElement).value),
           status: 'Paid',
-        });
-        save(d);
-        e.target.reset();
+        };
+        if (isSupabaseConfigured && supabase) {
+          await supabase.from('invoices').insert([item]);
+        } else {
+          const d = loadLocal();
+          d.bills.push({ id: Date.now(), ...item });
+          saveLocal(d);
+        }
+        (e.target as HTMLFormElement).reset();
         renderAll();
       });
     })();

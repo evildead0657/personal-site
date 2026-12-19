@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Kumar — 4D Brand Icon</title>
+  <style>
+    :root {
+      --bg: #07090b;
+      --accent: #34d399;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(52, 211, 153, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 50%, #0d1217 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .stage {
+      perspective: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .badge-4d {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s ease, height 0.35s ease;
+      cursor: pointer;
+    }
+    .badge-4d.compact {
+      width: 112px;
+      height: 112px;
+    }
+    .aura {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent), var(--cyan), var(--violet), var(--accent));
+      filter: blur(22px);
+      opacity: 0.45;
+      animation: spin 6s linear infinite;
+      transform: translateZ(-30px);
+    }
+    .ring-outer {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #34d399, #22d3ee, #a78bfa, #f472b6, #34d399);
+      padding: 3px;
+      animation: spin 4.2s linear infinite;
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.35);
+      transform: translateZ(10px);
+    }
+    .ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #07090b;
+      padding: 5px;
+    }
+    .portrait-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      transform: translateZ(28px);
+      background: #0a0c0e;
+    }
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(1.08);
+    }
+    .sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 25%, rgba(255,255,255,0.28) 48%, transparent 72%);
+      transform: translateX(-120%);
+      animation: sweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orbit {
+      position: absolute;
+      inset: -20px;
+      border: 1px dashed rgba(52, 211, 153, 0.35);
+      border-radius: 50%;
+      animation: spinReverse 11s linear infinite;
+      transform: translateZ(40px) rotateX(68deg);
+      pointer-events: none;
+    }
+    .orbit::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .label {
+      text-align: center;
+      transform: translateZ(20px);
+    }
+    .label h1 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .label h1 span { color: var(--accent); }
+    .label p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button.active, button:hover {
+      background: var(--accent);
+      color: #07090b;
+      border-color: var(--accent);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: translateZ(40px) rotateX(68deg) rotate(0deg); }
+      to { transform: translateZ(40px) rotateX(68deg) rotate(-360deg); }
+    }
+    @keyframes sweep {
+      0%, 55% { transform: translateX(-120%); }
+      85%, 100% { transform: translateX(120%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="badge-4d" id="badge">
+      <div class="aura"></div>
+      <div class="ring-outer">
+        <div class="ring-inner"></div>
+      </div>
+      <div class="portrait-wrap">
+        <img src="./krishna-kumar.jpg" alt="Krishna Kumar Brand Icon" />
+        <div class="sheen"></div>
+      </div>
+      <div class="orbit"></div>
+    </div>
+
+    <div class="label">
+      <h1>Krishna Kumar<span>.</span></h1>
+      <p>4D Holographic Brand Icon · Touch ya hover karke tilt karein</p>
+    </div>
+
+    <div class="controls">
+      <button class="active" data-mode="hero">Hero Icon</button>
+      <button data-mode="compact">Blog Avatar Size</button>
+    </div>
+  </div>
+
+  <script>
+    const badge = document.getElementById('badge');
+    const buttons = document.querySelectorAll('button[data-mode]');
+
+    function handleMove(x, y) {
+      const rect = badge.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (x - cx) / (rect.width / 2);
+      const dy = (y - cy) / (rect.height / 2);
+      badge.style.transform = `rotateY(${dx * 20}deg) rotateX(${-dy * 20}deg) scale(1.04)`;
+    }
+
+    document.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => {
+      badge.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        badge.classList.toggle('compact', btn.dataset.mode === 'compact');
+      });
+    });
+  </script>
+</body>
+</html>

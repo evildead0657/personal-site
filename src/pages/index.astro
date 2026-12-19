@@ -72,7 +72,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
 
       <article class="kk-proj-card">
         <div class="kk-proj-meta">
-          <span>ANDROID APPS</span>
+          <span>ANDROID APPS · <em class="kk-pub">PUBLIC SOURCE</em></span>
           <span>03 / 04</span>
         </div>
         <h3>KOTLIN MOBILE UTILITIES</h3>
@@ -85,14 +85,19 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
           <div><small>PROCESS</small><strong>Native Kotlin</strong></div>
           <div><small>OUTPUT</small><strong>Real-time Utility</strong></div>
         </div>
+        <div class="kk-clone-box">
+          <code>git clone https://github.com/evildead0657/android-apps-suite.git</code>
+          <button type="button" class="kk-copy-btn" data-copy="git clone https://github.com/evildead0657/android-apps-suite.git">Copy</button>
+        </div>
         <div class="kk-proj-links">
-          <a href="https://github.com/evildead0657/android-apps-suite" target="_blank" rel="noopener noreferrer">View Source (Kotlin Suite) →</a>
+          <a href="https://github.com/evildead0657/android-apps-suite" target="_blank" rel="noopener noreferrer">View Source (GitHub) →</a>
+          <a href="/install-guide.txt" target="_blank">Install Guide (.txt) ↓</a>
         </div>
       </article>
 
       <article class="kk-proj-card">
         <div class="kk-proj-meta">
-          <span>AUTOMATION &amp; MEDIA</span>
+          <span>AUTOMATION &amp; MEDIA · <em class="kk-pub">PUBLIC SOURCE</em></span>
           <span>04 / 04</span>
         </div>
         <h3>OMNIPOST &amp; CYBERTRUTH</h3>
@@ -105,8 +110,13 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
           <div><small>PROCESS</small><strong>Auto Pipeline</strong></div>
           <div><small>OUTPUT</small><strong>Multi-platform Publish</strong></div>
         </div>
+        <div class="kk-clone-box">
+          <code>git clone https://github.com/evildead0657/omnipost.git</code>
+          <button type="button" class="kk-copy-btn" data-copy="git clone https://github.com/evildead0657/omnipost.git">Copy</button>
+        </div>
         <div class="kk-proj-links">
-          <a href="https://github.com/evildead0657/omnipost" target="_blank" rel="noopener noreferrer">View Source (OmniPost) →</a>
+          <a href="https://github.com/evildead0657/omnipost" target="_blank" rel="noopener noreferrer">View Source (GitHub) →</a>
+          <a href="/install-guide.txt" target="_blank">Install Guide (.txt) ↓</a>
         </div>
       </article>
     </div>
@@ -313,6 +323,50 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
     margin-top: 0.9rem;
     font-size: 0.88rem;
     font-weight: 600;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .kk-pub {
+    font-style: normal;
+    color: #07090b;
+    background: var(--accent);
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+  .kk-clone-box {
+    margin-top: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    background: #07090b;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+  }
+  .kk-clone-box code {
+    font-size: 0.76rem;
+    color: #a7f3d0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .kk-copy-btn {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .kk-copy-btn:hover {
+    background: var(--accent);
+    color: #07090b;
   }
 
   .kk-skills-grid {
@@ -358,3 +412,17 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
     .kk-pipeline { grid-template-columns: 1fr; }
   }
 </style>
+
+<script>
+  document.querySelectorAll('.kk-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = orig), 1500);
+      } catch {}
+    });
+  });
+</script>

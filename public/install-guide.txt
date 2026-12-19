@@ -1,0 +1,45 @@
+================================================================
+  KRISHNA KUMAR — PUBLIC SOURCE CODE & INSTALL GUIDE
+  Portfolio: https://krishnakumar22.vercel.app
+================================================================
+
+1) KOTLIN MOBILE UTILITIES (android-apps-suite)
+----------------------------------------------------------------
+Includes: Caller Compass, Jarvis App, MoneyPrinter App,
+          OmniPost App, X-Ray Mirror App, Shared WebView.
+
+Clone:
+  git clone https://github.com/evildead0657/android-apps-suite.git
+  cd android-apps-suite
+
+Install & Run:
+  1. Open the folder in Android Studio (Arctic Fox or newer).
+  2. Let Gradle sync all modules automatically.
+  3. Select the module you want to run (e.g. caller-compass, jarvis-app).
+  4. Click Run on an Android device or emulator (API 24+).
+
+CLI Build:
+  ./gradlew assembleDebug
+
+
+2) OMNIPOST (Multi-platform Content Automation Tool)
+----------------------------------------------------------------
+Clone:
+  git clone https://github.com/evildead0657/omnipost.git
+  cd omnipost
+
+Configure Environment:
+  cp .env.example .env
+  # Fill in your API keys inside .env
+
+Install & Run:
+  npm install
+  ./start-omnipost.sh
+
+Or with Docker:
+  docker build -t omnipost .
+  docker run -p 3000:3000 --env-file .env omnipost
+
+================================================================
+  More info: https://krishnakumar22.vercel.app/contact
+================================================================

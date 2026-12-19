@@ -85,6 +85,9 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
           <div><small>PROCESS</small><strong>Native Kotlin</strong></div>
           <div><small>OUTPUT</small><strong>Real-time Utility</strong></div>
         </div>
+        <div class="kk-proj-links">
+          <a href="https://github.com/evildead0657/android-apps-suite" target="_blank" rel="noopener noreferrer">View Source (Kotlin Suite) →</a>
+        </div>
       </article>
 
       <article class="kk-proj-card">
@@ -101,6 +104,9 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
           <div><small>INPUT</small><strong>Research &amp; Drafts</strong></div>
           <div><small>PROCESS</small><strong>Auto Pipeline</strong></div>
           <div><small>OUTPUT</small><strong>Multi-platform Publish</strong></div>
+        </div>
+        <div class="kk-proj-links">
+          <a href="https://github.com/evildead0657/omnipost" target="_blank" rel="noopener noreferrer">View Source (OmniPost) →</a>
         </div>
       </article>
     </div>
@@ -302,6 +308,11 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .kk-pipeline strong {
     font-size: 0.85rem;
     color: var(--text);
+  }
+  .kk-proj-links {
+    margin-top: 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 600;
   }
 
   .kk-skills-grid {

@@ -1,9 +1,8 @@
 ---
 title: "AI Workflow Assistant"
-description: "Automated content & deployment pipeline connecting private GitHub repos with public web frontends."
-tech: ["TypeScript", "GitHub Actions", "REST API"]
-link: "https://github.com/evildead0657"
+description: "Automated content & deployment pipeline for fast, scalable web applications."
+tech: ["TypeScript", "Automation", "REST API"]
 featured: true
 ---
 
-Private GitHub backend se public frontend ko automatically sync karne wala workflow.
+Modern automation workflow designed for seamless content publishing and deployment.

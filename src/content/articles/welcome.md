@@ -10,5 +10,4 @@ draft: false
 
 Yeh mera pehla article hai. Aap `src/content/articles/` folder mein naye `.md` files add karke naye articles publish kar sakte hain — bilkul WordPress posts ki tarah!
 
-- **Private Data:** Aapka saara source code aur drafts private GitHub repo mein rahenge.
-- **Public Link:** Sirf published articles aur portfolio hi public website pe dikhenge.
+- **Clean Publishing:** Sirf published articles aur portfolio hi public website pe dikhenge.

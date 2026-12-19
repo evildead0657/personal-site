@@ -51,12 +51,12 @@
     },
     {
       "source": "/go/site",
-      "destination": "https://personal-site-sigma-ivory.vercel.app/",
+      "destination": "https://krishnakumar22.vercel.app/",
       "permanent": false
     },
     {
       "source": "/go/contact",
-      "destination": "https://personal-site-sigma-ivory.vercel.app/contact",
+      "destination": "https://krishnakumar22.vercel.app/contact",
       "permanent": false
     }
   ]

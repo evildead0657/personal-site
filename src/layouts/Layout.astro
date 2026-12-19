@@ -21,9 +21,13 @@ const { title, description = "Krishna Kumar — Personal Blog, Projects & Portfo
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Krishna Kumar" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta property="og:image" content="https://krishnakumar22.vercel.app/krishna-kumar.jpg" />
+    <meta name="twitter:image" content="https://krishnakumar22.vercel.app/krishna-kumar.jpg" />
+    <link rel="icon" type="image/jpeg" href="/krishna-kumar.jpg" />
+    <link rel="apple-touch-icon" href="/krishna-kumar.jpg" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -95,6 +99,17 @@ const { title, description = "Krishna Kumar — Personal Blog, Projects & Portfo
         font-weight: 700;
         font-size: 1.2rem;
         color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .brand-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1.5px solid var(--accent);
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.25);
       }
       .brand span {
         color: var(--accent);
@@ -236,7 +251,7 @@ const { title, description = "Krishna Kumar — Personal Blog, Projects & Portfo
     </svg>
     <header>
       <nav>
-        <a href="/" class="brand">Krishna Kumar<span>.</span></a>
+        <a href="/" class="brand"><img src="/krishna-kumar.jpg" alt="Krishna Kumar" class="brand-avatar" />Krishna Kumar<span>.</span></a>
         <div class="nav-links">
           <a href="/">Home</a>
           <a href="/about">About</a>
